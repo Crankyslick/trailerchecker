@@ -23,3 +23,8 @@
 ## Telematics & terminals
 - Provider credentials are AES-GCM encrypted server-side with `TELEMATICS_ENC_KEY` (`src/lib/telematics/crypto.server.ts`) and stored only in `telematics_credentials`, which has no client grants; never return or log decrypted values.
 - The 5-minute `/api/public/telematics-sync` schedule is intentionally not created until a provider is connected, so the job doesn't poll empty accounts; the route rejects callers without the `telematics_sync` job token.
+
+## Drayage map & legs
+- Map coordinates are geocoded only on save (or the map's "Locate" button) via `src/lib/geocode.functions.ts` (OSM Nominatim, ~1 req/s) and stored on the row; never geocode on page view.
+- The ops map (`src/components/OpsMap.tsx`, MapLibre + OpenFreeMap dark style) is browser-only: load it with React.lazy behind <ClientOnly>, never import it statically.
+- Container moves are multi-leg rows in `container_legs`; completing a leg stamps container milestones only when not already set (`milestonesForCompletedLeg`).

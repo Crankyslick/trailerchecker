@@ -27,6 +27,8 @@ import {
   Radio,
   ShieldCheck,
   Calculator,
+  MapPinned,
+  Layers,
 } from "lucide-react";
 import { useCurrentUser } from "@/hooks/use-auth";
 import { sidebarScreens } from "@/lib/workspace";
@@ -44,6 +46,8 @@ const ICONS: Record<string, typeof LayoutDashboard> = {
   "/tenders": Send,
   "/exceptions": AlertTriangle,
   "/containers": Container,
+  "/ops-map": MapPinned,
+  "/chassis": Layers,
   "/terminals": Anchor,
   "/telematics": Radio,
   "/compliance": ShieldCheck,

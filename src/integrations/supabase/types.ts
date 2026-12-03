@@ -486,8 +486,25 @@ export type Database = {
         Row: {
           chassis_number: string
           created_at: string
+          current_container_id: string | null
+          daily_cost: number | null
+          defects: string | null
           id: string
+          in_house_number: string | null
+          inspection_expiry: string | null
+          latitude: number | null
+          location_text: string | null
+          location_updated_at: string | null
+          longitude: number | null
+          notes: string | null
+          owner_name: string | null
+          ownership: string
+          plate_number: string | null
           pool_provider: string | null
+          registration_expiry: string | null
+          rent_end_date: string | null
+          rent_start_date: string | null
+          size: string | null
           status: string
           tenant_id: string
           updated_at: string
@@ -496,8 +513,25 @@ export type Database = {
         Insert: {
           chassis_number: string
           created_at?: string
+          current_container_id?: string | null
+          daily_cost?: number | null
+          defects?: string | null
           id?: string
+          in_house_number?: string | null
+          inspection_expiry?: string | null
+          latitude?: number | null
+          location_text?: string | null
+          location_updated_at?: string | null
+          longitude?: number | null
+          notes?: string | null
+          owner_name?: string | null
+          ownership?: string
+          plate_number?: string | null
           pool_provider?: string | null
+          registration_expiry?: string | null
+          rent_end_date?: string | null
+          rent_start_date?: string | null
+          size?: string | null
           status?: string
           tenant_id?: string
           updated_at?: string
@@ -505,13 +539,37 @@ export type Database = {
         Update: {
           chassis_number?: string
           created_at?: string
+          current_container_id?: string | null
+          daily_cost?: number | null
+          defects?: string | null
           id?: string
+          in_house_number?: string | null
+          inspection_expiry?: string | null
+          latitude?: number | null
+          location_text?: string | null
+          location_updated_at?: string | null
+          longitude?: number | null
+          notes?: string | null
+          owner_name?: string | null
+          ownership?: string
+          plate_number?: string | null
           pool_provider?: string | null
+          registration_expiry?: string | null
+          rent_end_date?: string | null
+          rent_start_date?: string | null
+          size?: string | null
           status?: string
           tenant_id?: string
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "chassis_current_container_id_fkey"
+            columns: ["current_container_id"]
+            isOneToOne: false
+            referencedRelation: "containers"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "chassis_tenant_id_fkey"
             columns: ["tenant_id"]
@@ -1042,6 +1100,108 @@ export type Database = {
           },
         ]
       }
+      container_legs: {
+        Row: {
+          chassis_id: string | null
+          completed_at: string | null
+          container_id: string
+          created_at: string
+          driver_id: string | null
+          from_lat: number | null
+          from_lng: number | null
+          from_location: string | null
+          id: string
+          leg_type: string
+          notes: string | null
+          scheduled_at: string | null
+          sequence: number
+          started_at: string | null
+          status: string
+          tenant_id: string
+          to_lat: number | null
+          to_lng: number | null
+          to_location: string | null
+          unload_type: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          chassis_id?: string | null
+          completed_at?: string | null
+          container_id: string
+          created_at?: string
+          driver_id?: string | null
+          from_lat?: number | null
+          from_lng?: number | null
+          from_location?: string | null
+          id?: string
+          leg_type?: string
+          notes?: string | null
+          scheduled_at?: string | null
+          sequence?: number
+          started_at?: string | null
+          status?: string
+          tenant_id?: string
+          to_lat?: number | null
+          to_lng?: number | null
+          to_location?: string | null
+          unload_type?: string | null
+          updated_at?: string
+        }
+        Update: {
+          chassis_id?: string | null
+          completed_at?: string | null
+          container_id?: string
+          created_at?: string
+          driver_id?: string | null
+          from_lat?: number | null
+          from_lng?: number | null
+          from_location?: string | null
+          id?: string
+          leg_type?: string
+          notes?: string | null
+          scheduled_at?: string | null
+          sequence?: number
+          started_at?: string | null
+          status?: string
+          tenant_id?: string
+          to_lat?: number | null
+          to_lng?: number | null
+          to_location?: string | null
+          unload_type?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "container_legs_chassis_id_fkey"
+            columns: ["chassis_id"]
+            isOneToOne: false
+            referencedRelation: "chassis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "container_legs_container_id_fkey"
+            columns: ["container_id"]
+            isOneToOne: false
+            referencedRelation: "containers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "container_legs_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "container_legs_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       containers: {
         Row: {
           appointment_at: string | null
@@ -1054,6 +1214,8 @@ export type Database = {
           created_by: string | null
           customer_id: string | null
           delivered_at: string | null
+          delivery_lat: number | null
+          delivery_lng: number | null
           delivery_location: string | null
           detention_free_days: number
           discharged_at: string | null
@@ -1062,11 +1224,17 @@ export type Database = {
           id: string
           invoiced: boolean
           last_free_day: string | null
+          move_type: string
           notes: string | null
           picked_up_at: string | null
+          pickup_lat: number | null
+          pickup_lng: number | null
           pickup_location: string | null
           port_terminal: string | null
           rate: number | null
+          return_lat: number | null
+          return_lng: number | null
+          return_location: string | null
           returned_at: string | null
           size: string | null
           status: Database["public"]["Enums"]["container_status"]
@@ -1086,6 +1254,8 @@ export type Database = {
           created_by?: string | null
           customer_id?: string | null
           delivered_at?: string | null
+          delivery_lat?: number | null
+          delivery_lng?: number | null
           delivery_location?: string | null
           detention_free_days?: number
           discharged_at?: string | null
@@ -1094,11 +1264,17 @@ export type Database = {
           id?: string
           invoiced?: boolean
           last_free_day?: string | null
+          move_type?: string
           notes?: string | null
           picked_up_at?: string | null
+          pickup_lat?: number | null
+          pickup_lng?: number | null
           pickup_location?: string | null
           port_terminal?: string | null
           rate?: number | null
+          return_lat?: number | null
+          return_lng?: number | null
+          return_location?: string | null
           returned_at?: string | null
           size?: string | null
           status?: Database["public"]["Enums"]["container_status"]
@@ -1117,6 +1293,8 @@ export type Database = {
           created_by?: string | null
           customer_id?: string | null
           delivered_at?: string | null
+          delivery_lat?: number | null
+          delivery_lng?: number | null
           delivery_location?: string | null
           detention_free_days?: number
           discharged_at?: string | null
@@ -1125,11 +1303,17 @@ export type Database = {
           id?: string
           invoiced?: boolean
           last_free_day?: string | null
+          move_type?: string
           notes?: string | null
           picked_up_at?: string | null
+          pickup_lat?: number | null
+          pickup_lng?: number | null
           pickup_location?: string | null
           port_terminal?: string | null
           rate?: number | null
+          return_lat?: number | null
+          return_lng?: number | null
+          return_location?: string | null
           returned_at?: string | null
           size?: string | null
           status?: Database["public"]["Enums"]["container_status"]
@@ -6949,6 +7133,8 @@ export type Database = {
           created_by: string | null
           customer_id: string | null
           delivered_at: string | null
+          delivery_lat: number | null
+          delivery_lng: number | null
           delivery_location: string | null
           detention_free_days: number
           discharged_at: string | null
@@ -6957,11 +7143,17 @@ export type Database = {
           id: string
           invoiced: boolean
           last_free_day: string | null
+          move_type: string
           notes: string | null
           picked_up_at: string | null
+          pickup_lat: number | null
+          pickup_lng: number | null
           pickup_location: string | null
           port_terminal: string | null
           rate: number | null
+          return_lat: number | null
+          return_lng: number | null
+          return_location: string | null
           returned_at: string | null
           size: string | null
           status: Database["public"]["Enums"]["container_status"]

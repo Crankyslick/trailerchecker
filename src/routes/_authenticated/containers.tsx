@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Container as ContainerIcon, Plus, Loader2, Lock, Anchor } from "lucide-react";
+import { Container as ContainerIcon, Plus, Loader2, Lock, Anchor, ChevronDown, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useTenantProducts } from "@/hooks/use-products";
 import { useCustomers } from "@/hooks/use-customers";
 import type { Database } from "@/integrations/supabase/types";
 import { guard } from "@/lib/route-guard";
+import { ContainerLegsPanel } from "@/components/ContainerLegsPanel";
+import { Fragment } from "react";
 
 export const Route = createFileRoute("/_authenticated/containers")({
   beforeLoad: guard({ product: "drayage" }),
@@ -114,7 +116,10 @@ function ContainersPage() {
     detention_free_days: "2",
     customer_id: "",
     rate: "",
+    move_type: "IMPORT",
+    return_location: "",
   });
+  const [openLegs, setOpenLegs] = useState<string | null>(null);
 
   const containers = useQuery({
     queryKey: ["containers"],
@@ -259,6 +264,8 @@ function ContainersPage() {
         detention_free_days: form.detention_free_days ? Number(form.detention_free_days) : 2,
         customer_id: form.customer_id || null,
         rate: form.rate ? Number(form.rate) : null,
+        move_type: form.move_type,
+        return_location: form.return_location.trim() || null,
       });
       if (error) throw new Error(error.message);
       toast.success("Container added.");
@@ -273,6 +280,8 @@ function ContainersPage() {
         detention_free_days: "2",
         customer_id: "",
         rate: "",
+        move_type: "IMPORT",
+        return_location: "",
       });
       setAdding(false);
       await qc.invalidateQueries({ queryKey: ["containers"] });
@@ -454,7 +463,23 @@ function ContainersPage() {
             onChange={(v) => setForm({ ...form, delivery_location: v })}
           />
           <Input
-            label="Last free day"
+            label="Empty return location"
+            value={form.return_location}
+            onChange={(v) => setForm({ ...form, return_location: v })}
+          />
+          <label className="block">
+            <span className="text-[11px] uppercase tracking-wider text-muted-foreground">Import / export</span>
+            <select
+              value={form.move_type}
+              onChange={(e) => setForm({ ...form, move_type: e.target.value })}
+              className="mt-1 w-full rounded-md border border-border bg-surface-2 px-3 py-2 text-sm outline-none focus:border-primary/60"
+            >
+              <option value="IMPORT">Import</option>
+              <option value="EXPORT">Export</option>
+            </select>
+          </label>
+          <Input
+            label="Last free day / cutoff"
             type="date"
             value={form.last_free_day}
             onChange={(v) => setForm({ ...form, last_free_day: v })}
@@ -497,12 +522,13 @@ function ContainersPage() {
               <Th>Driver</Th>
               <Th>Status</Th>
               <Th>Milestones</Th>
+              <Th>Legs</Th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={10} className="p-8 text-center text-sm text-muted-foreground">
+                <td colSpan={11} className="p-8 text-center text-sm text-muted-foreground">
                   No containers yet. Add your first move to start the board.
                 </td>
               </tr>
@@ -527,10 +553,8 @@ function ContainersPage() {
                       ? "text-warning"
                       : "text-foreground";
               return (
-                <tr
-                  key={c.id}
-                  className="border-b border-border/60 last:border-0 hover:bg-surface-2/40"
-                >
+                <Fragment key={c.id}>
+                <tr className="border-b border-border/60 last:border-0 hover:bg-surface-2/40">
                   <Td className="font-mono font-semibold">
                     {c.container_number}
                     <div className="font-sans text-[11px] font-normal text-muted-foreground">
@@ -637,7 +661,25 @@ function ContainersPage() {
                       })}
                     </div>
                   </Td>
+                  <Td>
+                    <button
+                      onClick={() => setOpenLegs(openLegs === c.id ? null : c.id)}
+                      className="flex items-center gap-1 rounded border border-border bg-surface-2 px-2 py-1 text-[11px] font-medium hover:border-primary/60"
+                      aria-expanded={openLegs === c.id}
+                      aria-label={`Legs for ${c.container_number}`}
+                    >
+                      {openLegs === c.id ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />} Legs
+                    </button>
+                  </Td>
                 </tr>
+                {openLegs === c.id && (
+                  <tr className="border-b border-border/60">
+                    <td colSpan={11} className="px-3 py-2">
+                      <ContainerLegsPanel container={c} drivers={drivers.data} chassis={chassis.data} />
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
               );
             })}
           </tbody>

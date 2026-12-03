@@ -50,6 +50,13 @@
       "when": 1796304755997,
       "tag": "0006_terminal_telematics_compliance_profit",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796305739411,
+      "tag": "0007_drayage_map_chassis_multileg",
+      "breakpoints": true
     }
   ]
 }

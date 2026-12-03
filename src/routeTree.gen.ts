@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
 import { Route as AuthenticatedBrokerRouteImport } from './routes/_authenticated/broker'
 import { Route as AuthenticatedCarriersRouteImport } from './routes/_authenticated/carriers'
+import { Route as AuthenticatedChassisRouteImport } from './routes/_authenticated/chassis'
 import { Route as AuthenticatedComplianceRouteImport } from './routes/_authenticated/compliance'
 import { Route as AuthenticatedContainersRouteImport } from './routes/_authenticated/containers'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
@@ -28,6 +29,7 @@ import { Route as AuthenticatedKioskRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedLoadsRouteImport } from './routes/_authenticated/loads'
 import { Route as AuthenticatedNoAccessRouteImport } from './routes/_authenticated/no-access'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedOpsMapRouteImport } from './routes/_authenticated/ops-map'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedPlanningRouteImport } from './routes/_authenticated/planning'
 import { Route as AuthenticatedProfitabilityRouteImport } from './routes/_authenticated/profitability'
@@ -86,6 +88,11 @@ const AuthenticatedBrokerRoute = AuthenticatedBrokerRouteImport.update({
 const AuthenticatedCarriersRoute = AuthenticatedCarriersRouteImport.update({
   id: '/carriers',
   path: '/carriers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChassisRoute = AuthenticatedChassisRouteImport.update({
+  id: '/chassis',
+  path: '/chassis',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedComplianceRoute = AuthenticatedComplianceRouteImport.update({
@@ -152,6 +159,11 @@ const AuthenticatedNoAccessRoute = AuthenticatedNoAccessRouteImport.update({
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOpsMapRoute = AuthenticatedOpsMapRouteImport.update({
+  id: '/ops-map',
+  path: '/ops-map',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
@@ -315,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/billing': typeof AuthenticatedBillingRoute
   '/broker': typeof AuthenticatedBrokerRoute
   '/carriers': typeof AuthenticatedCarriersRoute
+  '/chassis': typeof AuthenticatedChassisRoute
   '/compliance': typeof AuthenticatedComplianceRoute
   '/containers': typeof AuthenticatedContainersRoute
   '/customers': typeof AuthenticatedCustomersRoute
@@ -328,6 +341,7 @@ export interface FileRoutesByFullPath {
   '/loads': typeof AuthenticatedLoadsRoute
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/ops-map': typeof AuthenticatedOpsMapRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/planning': typeof AuthenticatedPlanningRoute
   '/profitability': typeof AuthenticatedProfitabilityRoute
@@ -365,6 +379,7 @@ export interface FileRoutesByTo {
   '/billing': typeof AuthenticatedBillingRoute
   '/broker': typeof AuthenticatedBrokerRoute
   '/carriers': typeof AuthenticatedCarriersRoute
+  '/chassis': typeof AuthenticatedChassisRoute
   '/compliance': typeof AuthenticatedComplianceRoute
   '/containers': typeof AuthenticatedContainersRoute
   '/customers': typeof AuthenticatedCustomersRoute
@@ -378,6 +393,7 @@ export interface FileRoutesByTo {
   '/loads': typeof AuthenticatedLoadsRoute
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/ops-map': typeof AuthenticatedOpsMapRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/planning': typeof AuthenticatedPlanningRoute
   '/profitability': typeof AuthenticatedProfitabilityRoute
@@ -417,6 +433,7 @@ export interface FileRoutesById {
   '/_authenticated/billing': typeof AuthenticatedBillingRoute
   '/_authenticated/broker': typeof AuthenticatedBrokerRoute
   '/_authenticated/carriers': typeof AuthenticatedCarriersRoute
+  '/_authenticated/chassis': typeof AuthenticatedChassisRoute
   '/_authenticated/compliance': typeof AuthenticatedComplianceRoute
   '/_authenticated/containers': typeof AuthenticatedContainersRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
@@ -430,6 +447,7 @@ export interface FileRoutesById {
   '/_authenticated/loads': typeof AuthenticatedLoadsRoute
   '/_authenticated/no-access': typeof AuthenticatedNoAccessRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/ops-map': typeof AuthenticatedOpsMapRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/planning': typeof AuthenticatedPlanningRoute
   '/_authenticated/profitability': typeof AuthenticatedProfitabilityRoute
@@ -469,6 +487,7 @@ export interface FileRouteTypes {
     | '/billing'
     | '/broker'
     | '/carriers'
+    | '/chassis'
     | '/compliance'
     | '/containers'
     | '/customers'
@@ -482,6 +501,7 @@ export interface FileRouteTypes {
     | '/loads'
     | '/no-access'
     | '/onboarding'
+    | '/ops-map'
     | '/orders'
     | '/planning'
     | '/profitability'
@@ -519,6 +539,7 @@ export interface FileRouteTypes {
     | '/billing'
     | '/broker'
     | '/carriers'
+    | '/chassis'
     | '/compliance'
     | '/containers'
     | '/customers'
@@ -532,6 +553,7 @@ export interface FileRouteTypes {
     | '/loads'
     | '/no-access'
     | '/onboarding'
+    | '/ops-map'
     | '/orders'
     | '/planning'
     | '/profitability'
@@ -570,6 +592,7 @@ export interface FileRouteTypes {
     | '/_authenticated/billing'
     | '/_authenticated/broker'
     | '/_authenticated/carriers'
+    | '/_authenticated/chassis'
     | '/_authenticated/compliance'
     | '/_authenticated/containers'
     | '/_authenticated/customers'
@@ -583,6 +606,7 @@ export interface FileRouteTypes {
     | '/_authenticated/loads'
     | '/_authenticated/no-access'
     | '/_authenticated/onboarding'
+    | '/_authenticated/ops-map'
     | '/_authenticated/orders'
     | '/_authenticated/planning'
     | '/_authenticated/profitability'
@@ -676,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCarriersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/chassis': {
+      id: '/_authenticated/chassis'
+      path: '/chassis'
+      fullPath: '/chassis'
+      preLoaderRoute: typeof AuthenticatedChassisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/compliance': {
       id: '/_authenticated/compliance'
       path: '/compliance'
@@ -765,6 +796,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ops-map': {
+      id: '/_authenticated/ops-map'
+      path: '/ops-map'
+      fullPath: '/ops-map'
+      preLoaderRoute: typeof AuthenticatedOpsMapRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/orders': {
@@ -984,6 +1022,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBillingRoute: typeof AuthenticatedBillingRoute
   AuthenticatedBrokerRoute: typeof AuthenticatedBrokerRoute
   AuthenticatedCarriersRoute: typeof AuthenticatedCarriersRoute
+  AuthenticatedChassisRoute: typeof AuthenticatedChassisRoute
   AuthenticatedComplianceRoute: typeof AuthenticatedComplianceRoute
   AuthenticatedContainersRoute: typeof AuthenticatedContainersRoute
   AuthenticatedCustomersRoute: typeof AuthenticatedCustomersRoute
@@ -997,6 +1036,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLoadsRoute: typeof AuthenticatedLoadsRoute
   AuthenticatedNoAccessRoute: typeof AuthenticatedNoAccessRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedOpsMapRoute: typeof AuthenticatedOpsMapRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedPlanningRoute: typeof AuthenticatedPlanningRoute
   AuthenticatedProfitabilityRoute: typeof AuthenticatedProfitabilityRoute
@@ -1022,6 +1062,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBillingRoute: AuthenticatedBillingRoute,
   AuthenticatedBrokerRoute: AuthenticatedBrokerRoute,
   AuthenticatedCarriersRoute: AuthenticatedCarriersRoute,
+  AuthenticatedChassisRoute: AuthenticatedChassisRoute,
   AuthenticatedComplianceRoute: AuthenticatedComplianceRoute,
   AuthenticatedContainersRoute: AuthenticatedContainersRoute,
   AuthenticatedCustomersRoute: AuthenticatedCustomersRoute,
@@ -1035,6 +1076,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLoadsRoute: AuthenticatedLoadsRoute,
   AuthenticatedNoAccessRoute: AuthenticatedNoAccessRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedOpsMapRoute: AuthenticatedOpsMapRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedPlanningRoute: AuthenticatedPlanningRoute,
   AuthenticatedProfitabilityRoute: AuthenticatedProfitabilityRoute,

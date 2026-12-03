@@ -63,6 +63,8 @@ export const SCREENS: Screen[] = [
 
   // Drayage
   { path: "/containers", label: "Container Board", products: ["drayage"], roles: OPS },
+  { path: "/ops-map", label: "Operations Map", products: ["drayage"], roles: OPS },
+  { path: "/chassis", label: "Chassis Tracker", products: ["drayage"], roles: OPS },
   { path: "/terminals", label: "Terminals", products: ["drayage"], roles: OPS },
 
   // Telematics, HOS & compliance
