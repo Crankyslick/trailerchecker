@@ -122,3 +122,24 @@
   background: var(--surface-2);
   white-space: nowrap;
 }
+
+/* Sign-in showcase */
+@keyframes showcase-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.03) translate3d(-0.6%, -0.8%, 0); }
+}
+@keyframes showcase-orb {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4%, -6%, 0); }
+}
+@keyframes showcase-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes showcase-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--danger) 55%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-anim, .showcase-anim * { animation: none !important; }
+}
