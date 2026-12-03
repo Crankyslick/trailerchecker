@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      accessorial_rate_cards: {
+        Row: {
+          active: boolean
+          bill_rate: number
+          charge_type: string
+          client_id: string | null
+          company_id: string
+          cost_rate: number
+          created_at: string
+          free_minutes: number
+          id: string
+          max_charge: number | null
+          min_charge: number
+          unit: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          bill_rate?: number
+          charge_type: string
+          client_id?: string | null
+          company_id?: string
+          cost_rate?: number
+          created_at?: string
+          free_minutes?: number
+          id?: string
+          max_charge?: number | null
+          min_charge?: number
+          unit: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          bill_rate?: number
+          charge_type?: string
+          client_id?: string | null
+          company_id?: string
+          cost_rate?: number
+          created_at?: string
+          free_minutes?: number
+          id?: string
+          max_charge?: number | null
+          min_charge?: number
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accessorial_rate_cards_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       accessorials: {
         Row: {
           amount: number
@@ -80,6 +137,13 @@ export type Database = {
             foreignKeyName: "accessorials_load_id_fkey"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "accessorials_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -124,6 +188,13 @@ export type Database = {
             columns: ["load_id"]
             isOneToOne: false
             referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "alert_state_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
             referencedColumns: ["load_id"]
           },
           {
@@ -277,6 +348,13 @@ export type Database = {
             columns: ["load_id"]
             isOneToOne: false
             referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "carrier_settlement_lines_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
             referencedColumns: ["load_id"]
           },
           {
@@ -680,6 +758,244 @@ export type Database = {
           },
         ]
       }
+      compliance_documents: {
+        Row: {
+          company_id: string
+          created_at: string
+          doc_number: string | null
+          doc_type: string
+          expires_at: string | null
+          id: string
+          issued_at: string | null
+          issuer: string | null
+          notes: string | null
+          remind_days_before: number
+          storage_path: string | null
+          subject_id: string | null
+          subject_type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id?: string
+          created_at?: string
+          doc_number?: string | null
+          doc_type: string
+          expires_at?: string | null
+          id?: string
+          issued_at?: string | null
+          issuer?: string | null
+          notes?: string | null
+          remind_days_before?: number
+          storage_path?: string | null
+          subject_id?: string | null
+          subject_type: string
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          doc_number?: string | null
+          doc_type?: string
+          expires_at?: string | null
+          id?: string
+          issued_at?: string | null
+          issuer?: string | null
+          notes?: string | null
+          remind_days_before?: number
+          storage_path?: string | null
+          subject_id?: string | null
+          subject_type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "compliance_documents_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      container_alert_state: {
+        Row: {
+          alert_key: string
+          company_id: string
+          container_number: string
+          id: string
+          raised_at: string
+          resolved_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alert_key: string
+          company_id?: string
+          container_number: string
+          id?: string
+          raised_at?: string
+          resolved_at?: string | null
+        }
+        Update: {
+          alert_key?: string
+          company_id?: string
+          container_number?: string
+          id?: string
+          raised_at?: string
+          resolved_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "container_alert_state_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      container_availability: {
+        Row: {
+          available: boolean
+          available_at: string | null
+          company_id: string
+          container_id: string | null
+          container_number: string
+          created_at: string
+          discharged_at: string | null
+          empty_return_location_id: string | null
+          holds: NonNullable<Json>
+          id: string
+          last_free_day: string | null
+          last_synced_at: string | null
+          lfd_source: string | null
+          per_diem_start_date: string | null
+          return_instructions: string | null
+          size: string | null
+          source: string
+          steamship_line: string | null
+          terminal_id: string | null
+          updated_at: string
+          vessel_arrived_at: string | null
+          vessel_eta: string | null
+          vessel_name: string | null
+          voyage: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          available?: boolean
+          available_at?: string | null
+          company_id?: string
+          container_id?: string | null
+          container_number: string
+          created_at?: string
+          discharged_at?: string | null
+          empty_return_location_id?: string | null
+          holds?: NonNullable<Json>
+          id?: string
+          last_free_day?: string | null
+          last_synced_at?: string | null
+          lfd_source?: string | null
+          per_diem_start_date?: string | null
+          return_instructions?: string | null
+          size?: string | null
+          source?: string
+          steamship_line?: string | null
+          terminal_id?: string | null
+          updated_at?: string
+          vessel_arrived_at?: string | null
+          vessel_eta?: string | null
+          vessel_name?: string | null
+          voyage?: string | null
+        }
+        Update: {
+          available?: boolean
+          available_at?: string | null
+          company_id?: string
+          container_id?: string | null
+          container_number?: string
+          created_at?: string
+          discharged_at?: string | null
+          empty_return_location_id?: string | null
+          holds?: NonNullable<Json>
+          id?: string
+          last_free_day?: string | null
+          last_synced_at?: string | null
+          lfd_source?: string | null
+          per_diem_start_date?: string | null
+          return_instructions?: string | null
+          size?: string | null
+          source?: string
+          steamship_line?: string | null
+          terminal_id?: string | null
+          updated_at?: string
+          vessel_arrived_at?: string | null
+          vessel_eta?: string | null
+          vessel_name?: string | null
+          voyage?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "container_availability_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "container_availability_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      container_availability_events: {
+        Row: {
+          company_id: string
+          container_number: string
+          created_at: string
+          event_type: string
+          id: string
+          new_value: string | null
+          occurred_at: string
+          old_value: string | null
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id?: string
+          container_number: string
+          created_at?: string
+          event_type: string
+          id?: string
+          new_value?: string | null
+          occurred_at?: string
+          old_value?: string | null
+          source?: string
+        }
+        Update: {
+          company_id?: string
+          container_number?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          new_value?: string | null
+          occurred_at?: string
+          old_value?: string | null
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "container_availability_events_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       container_events: {
         Row: {
           container_id: string
@@ -908,6 +1224,13 @@ export type Database = {
             foreignKeyName: "customer_invoice_lines_load_id_fkey"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "customer_invoice_lines_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -989,6 +1312,67 @@ export type Database = {
           },
         ]
       }
+      demurrage_tariffs: {
+        Row: {
+          active: boolean
+          bill_to_customer: boolean
+          charge_type: string
+          company_id: string
+          created_at: string
+          day_basis: string
+          free_days: number
+          id: string
+          steamship_line: string | null
+          terminal_id: string | null
+          tiers: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          bill_to_customer?: boolean
+          charge_type: string
+          company_id?: string
+          created_at?: string
+          day_basis?: string
+          free_days?: number
+          id?: string
+          steamship_line?: string | null
+          terminal_id?: string | null
+          tiers?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          bill_to_customer?: boolean
+          charge_type?: string
+          company_id?: string
+          created_at?: string
+          day_basis?: string
+          free_days?: number
+          id?: string
+          steamship_line?: string | null
+          terminal_id?: string | null
+          tiers?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demurrage_tariffs_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "demurrage_tariffs_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       driver_activity_log: {
         Row: {
           activity_type: string
@@ -1040,6 +1424,13 @@ export type Database = {
             foreignKeyName: "driver_activity_log_load_id_fkey"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "driver_activity_log_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -1048,6 +1439,70 @@ export type Database = {
             columns: ["session_id"]
             isOneToOne: false
             referencedRelation: "driver_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      driver_hos_status: {
+        Row: {
+          as_of: string
+          break_due_in_min: number | null
+          company_id: string
+          connection_id: string | null
+          cycle_remaining_min: number | null
+          drive_remaining_min: number | null
+          driver_id: string
+          duty_status: string
+          id: string
+          shift_remaining_min: number | null
+          source: string
+          time_in_current_status_min: number | null
+          violations: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          as_of?: string
+          break_due_in_min?: number | null
+          company_id?: string
+          connection_id?: string | null
+          cycle_remaining_min?: number | null
+          drive_remaining_min?: number | null
+          driver_id: string
+          duty_status?: string
+          id?: string
+          shift_remaining_min?: number | null
+          source?: string
+          time_in_current_status_min?: number | null
+          violations?: NonNullable<Json>
+        }
+        Update: {
+          as_of?: string
+          break_due_in_min?: number | null
+          company_id?: string
+          connection_id?: string | null
+          cycle_remaining_min?: number | null
+          drive_remaining_min?: number | null
+          driver_id?: string
+          duty_status?: string
+          id?: string
+          shift_remaining_min?: number | null
+          source?: string
+          time_in_current_status_min?: number | null
+          violations?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_hos_status_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_hos_status_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "telematics_connections"
             referencedColumns: ["id"]
           },
         ]
@@ -1236,6 +1691,13 @@ export type Database = {
             foreignKeyName: "dvir_inspections_load_id_fkey"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "dvir_inspections_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -1317,7 +1779,163 @@ export type Database = {
             foreignKeyName: "edi_documents_related_load_id_fkey"
             columns: ["related_load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "edi_documents_related_load_id_fkey"
+            columns: ["related_load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      eir_records: {
+        Row: {
+          captured_by: string | null
+          chassis_number: string | null
+          company_id: string
+          condition: string
+          container_id: string | null
+          container_number: string
+          created_at: string
+          damage_notes: string | null
+          document_path: string | null
+          driver_id: string | null
+          eir_number: string | null
+          id: string
+          interchange_type: string
+          issued_at: string
+          load_id: string | null
+          seal_number: string | null
+          source: string
+          terminal_id: string | null
+          truck_plate: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          captured_by?: string | null
+          chassis_number?: string | null
+          company_id?: string
+          condition?: string
+          container_id?: string | null
+          container_number: string
+          created_at?: string
+          damage_notes?: string | null
+          document_path?: string | null
+          driver_id?: string | null
+          eir_number?: string | null
+          id?: string
+          interchange_type: string
+          issued_at?: string
+          load_id?: string | null
+          seal_number?: string | null
+          source?: string
+          terminal_id?: string | null
+          truck_plate?: string | null
+        }
+        Update: {
+          captured_by?: string | null
+          chassis_number?: string | null
+          company_id?: string
+          condition?: string
+          container_id?: string | null
+          container_number?: string
+          created_at?: string
+          damage_notes?: string | null
+          document_path?: string | null
+          driver_id?: string | null
+          eir_number?: string | null
+          id?: string
+          interchange_type?: string
+          issued_at?: string
+          load_id?: string | null
+          seal_number?: string | null
+          source?: string
+          terminal_id?: string | null
+          truck_plate?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "eir_records_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "eir_records_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      empty_return_locations: {
+        Row: {
+          active: boolean
+          address: string | null
+          company_id: string
+          created_at: string
+          hours: string | null
+          id: string
+          instructions: string | null
+          latitude: number | null
+          longitude: number | null
+          name: string
+          requires_appointment: boolean
+          steamship_line: string | null
+          terminal_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          address?: string | null
+          company_id?: string
+          created_at?: string
+          hours?: string | null
+          id?: string
+          instructions?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          requires_appointment?: boolean
+          steamship_line?: string | null
+          terminal_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          address?: string | null
+          company_id?: string
+          created_at?: string
+          hours?: string | null
+          id?: string
+          instructions?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          requires_appointment?: boolean
+          steamship_line?: string | null
+          terminal_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empty_return_locations_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "empty_return_locations_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
             referencedColumns: ["id"]
           },
         ]
@@ -1624,6 +2242,13 @@ export type Database = {
             foreignKeyName: "exception_cases_load_company_fk"
             columns: ["load_id", "company_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id", "company_id"]
+          },
+          {
+            foreignKeyName: "exception_cases_load_company_fk"
+            columns: ["load_id", "company_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id", "company_id"]
           },
@@ -1682,7 +2307,69 @@ export type Database = {
             foreignKeyName: "geofence_presence_load_id_fkey"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "geofence_presence_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      geofence_visits: {
+        Row: {
+          arrived_at: string
+          asset_kind: string | null
+          company_id: string
+          created_at: string
+          departed_at: string | null
+          dwell_minutes: number | null
+          external_id: string
+          geofence_id: string
+          id: string
+          load_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          arrived_at: string
+          asset_kind?: string | null
+          company_id?: string
+          created_at?: string
+          departed_at?: string | null
+          dwell_minutes?: never
+          external_id: string
+          geofence_id: string
+          id?: string
+          load_id?: string | null
+        }
+        Update: {
+          arrived_at?: string
+          asset_kind?: string | null
+          company_id?: string
+          created_at?: string
+          departed_at?: string | null
+          dwell_minutes?: never
+          external_id?: string
+          geofence_id?: string
+          id?: string
+          load_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "geofence_visits_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "geofence_visits_geofence_id_fkey"
+            columns: ["geofence_id"]
+            isOneToOne: false
+            referencedRelation: "geofences"
             referencedColumns: ["id"]
           },
         ]
@@ -1725,6 +2412,51 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "geofences_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hos_duty_events: {
+        Row: {
+          company_id: string
+          created_at: string
+          driver_id: string
+          ended_at: string | null
+          external_id: string | null
+          id: string
+          source: string
+          started_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id?: string
+          created_at?: string
+          driver_id: string
+          ended_at?: string | null
+          external_id?: string | null
+          id?: string
+          source?: string
+          started_at: string
+          status: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          driver_id?: string
+          ended_at?: string | null
+          external_id?: string | null
+          id?: string
+          source?: string
+          started_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hos_duty_events_company_id_fkey"
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
@@ -1921,6 +2653,108 @@ export type Database = {
           },
         ]
       }
+      load_charges: {
+        Row: {
+          auto_key: string | null
+          bill_amount: number
+          billed: boolean
+          charge_type: string
+          company_id: string
+          cost_amount: number
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          invoice_id: string | null
+          load_id: string
+          notes: string | null
+          period_end: string | null
+          period_start: string | null
+          quantity: number | null
+          source: string
+          unit: string | null
+          unit_bill: number | null
+          unit_cost: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_key?: string | null
+          bill_amount?: number
+          billed?: boolean
+          charge_type: string
+          company_id?: string
+          cost_amount?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          invoice_id?: string | null
+          load_id: string
+          notes?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          quantity?: number | null
+          source?: string
+          unit?: string | null
+          unit_bill?: number | null
+          unit_cost?: number | null
+          updated_at?: string
+        }
+        Update: {
+          auto_key?: string | null
+          bill_amount?: number
+          billed?: boolean
+          charge_type?: string
+          company_id?: string
+          cost_amount?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          invoice_id?: string | null
+          load_id?: string
+          notes?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          quantity?: number | null
+          source?: string
+          unit?: string | null
+          unit_bill?: number | null
+          unit_cost?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "load_charges_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "load_charges_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "load_charges_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "load_charges_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "trailer_loads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       load_documents: {
         Row: {
           company_id: string
@@ -1969,6 +2803,13 @@ export type Database = {
             columns: ["load_id"]
             isOneToOne: false
             referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "load_documents_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
             referencedColumns: ["load_id"]
           },
           {
@@ -2145,6 +2986,127 @@ export type Database = {
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      maintenance_records: {
+        Row: {
+          asset_id: string
+          asset_type: string
+          company_id: string
+          cost: number | null
+          created_at: string
+          id: string
+          notes: string | null
+          odometer_miles: number | null
+          performed_at: string
+          schedule_id: string | null
+          vendor: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          asset_type: string
+          company_id?: string
+          cost?: number | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          odometer_miles?: number | null
+          performed_at?: string
+          schedule_id?: string | null
+          vendor?: string | null
+        }
+        Update: {
+          asset_id?: string
+          asset_type?: string
+          company_id?: string
+          cost?: number | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          odometer_miles?: number | null
+          performed_at?: string
+          schedule_id?: string | null
+          vendor?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_records_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "maintenance_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      maintenance_schedules: {
+        Row: {
+          active: boolean
+          asset_id: string
+          asset_type: string
+          company_id: string
+          created_at: string
+          id: string
+          interval_days: number | null
+          interval_miles: number | null
+          last_done_at: string | null
+          last_done_miles: number | null
+          notes: string | null
+          remind_days_before: number
+          remind_miles_before: number
+          task: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          asset_id: string
+          asset_type: string
+          company_id?: string
+          created_at?: string
+          id?: string
+          interval_days?: number | null
+          interval_miles?: number | null
+          last_done_at?: string | null
+          last_done_miles?: number | null
+          notes?: string | null
+          remind_days_before?: number
+          remind_miles_before?: number
+          task: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          asset_id?: string
+          asset_type?: string
+          company_id?: string
+          created_at?: string
+          id?: string
+          interval_days?: number | null
+          interval_miles?: number | null
+          last_done_at?: string | null
+          last_done_miles?: number | null
+          notes?: string | null
+          remind_days_before?: number
+          remind_miles_before?: number
+          task?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_schedules_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
             referencedColumns: ["id"]
           },
         ]
@@ -2453,6 +3415,13 @@ export type Database = {
             columns: ["load_id"]
             isOneToOne: false
             referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "proof_of_delivery_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
             referencedColumns: ["load_id"]
           },
           {
@@ -2845,6 +3814,13 @@ export type Database = {
             foreignKeyName: "rate_confirmation_imports_trailer_load_id_fkey"
             columns: ["trailer_load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "rate_confirmation_imports_trailer_load_id_fkey"
+            columns: ["trailer_load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -3129,6 +4105,13 @@ export type Database = {
             foreignKeyName: "status_propagation_log_cause_load_id_fkey"
             columns: ["cause_load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "status_propagation_log_cause_load_id_fkey"
+            columns: ["cause_load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -3303,6 +4286,191 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: true
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      telematics_assets: {
+        Row: {
+          company_id: string
+          connection_id: string
+          created_at: string
+          driver_id: string | null
+          external_id: string
+          id: string
+          kind: string
+          last_address: string | null
+          last_heading_deg: number | null
+          last_latitude: number | null
+          last_located_at: string | null
+          last_longitude: number | null
+          last_odometer_miles: number | null
+          last_speed_mph: number | null
+          name: string | null
+          paired_driver_external_id: string | null
+          provider: string
+          tractor_id: string | null
+          trailer_number: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id?: string
+          connection_id: string
+          created_at?: string
+          driver_id?: string | null
+          external_id: string
+          id?: string
+          kind: string
+          last_address?: string | null
+          last_heading_deg?: number | null
+          last_latitude?: number | null
+          last_located_at?: string | null
+          last_longitude?: number | null
+          last_odometer_miles?: number | null
+          last_speed_mph?: number | null
+          name?: string | null
+          paired_driver_external_id?: string | null
+          provider: string
+          tractor_id?: string | null
+          trailer_number?: string | null
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          connection_id?: string
+          created_at?: string
+          driver_id?: string | null
+          external_id?: string
+          id?: string
+          kind?: string
+          last_address?: string | null
+          last_heading_deg?: number | null
+          last_latitude?: number | null
+          last_located_at?: string | null
+          last_longitude?: number | null
+          last_odometer_miles?: number | null
+          last_speed_mph?: number | null
+          name?: string | null
+          paired_driver_external_id?: string | null
+          provider?: string
+          tractor_id?: string | null
+          trailer_number?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telematics_assets_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "telematics_assets_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: false
+            referencedRelation: "telematics_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      telematics_connections: {
+        Row: {
+          account_name: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          geotab_database: string | null
+          geotab_server: string | null
+          id: string
+          label: string | null
+          last_error: string | null
+          last_synced_at: string | null
+          provider: string
+          status: string
+          sync_hos: boolean
+          sync_locations: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_name?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          geotab_database?: string | null
+          geotab_server?: string | null
+          id?: string
+          label?: string | null
+          last_error?: string | null
+          last_synced_at?: string | null
+          provider: string
+          status?: string
+          sync_hos?: boolean
+          sync_locations?: boolean
+          updated_at?: string
+        }
+        Update: {
+          account_name?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          geotab_database?: string | null
+          geotab_server?: string | null
+          id?: string
+          label?: string | null
+          last_error?: string | null
+          last_synced_at?: string | null
+          provider?: string
+          status?: string
+          sync_hos?: boolean
+          sync_locations?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telematics_connections_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      telematics_credentials: {
+        Row: {
+          company_id: string
+          connection_id: string
+          secret_encrypted: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          connection_id: string
+          secret_encrypted: string
+          updated_at?: string
+        }
+        Update: {
+          company_id?: string
+          connection_id?: string
+          secret_encrypted?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telematics_credentials_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "telematics_credentials_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: true
+            referencedRelation: "telematics_connections"
             referencedColumns: ["id"]
           },
         ]
@@ -3484,6 +4652,298 @@ export type Database = {
           },
         ]
       }
+      terminal_appointments: {
+        Row: {
+          company_id: string
+          confirmation_number: string | null
+          container_id: string | null
+          container_number: string
+          created_at: string
+          created_by: string | null
+          driver_id: string | null
+          id: string
+          move_type: string
+          notes: string | null
+          rescheduled_from_id: string | null
+          source: string
+          status: string
+          terminal_id: string
+          tractor_id: string | null
+          truck_plate: string | null
+          updated_at: string
+          window_end: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id?: string
+          confirmation_number?: string | null
+          container_id?: string | null
+          container_number: string
+          created_at?: string
+          created_by?: string | null
+          driver_id?: string | null
+          id?: string
+          move_type: string
+          notes?: string | null
+          rescheduled_from_id?: string | null
+          source?: string
+          status?: string
+          terminal_id: string
+          tractor_id?: string | null
+          truck_plate?: string | null
+          updated_at?: string
+          window_end: string
+          window_start: string
+        }
+        Update: {
+          company_id?: string
+          confirmation_number?: string | null
+          container_id?: string | null
+          container_number?: string
+          created_at?: string
+          created_by?: string | null
+          driver_id?: string | null
+          id?: string
+          move_type?: string
+          notes?: string | null
+          rescheduled_from_id?: string | null
+          source?: string
+          status?: string
+          terminal_id?: string
+          tractor_id?: string | null
+          truck_plate?: string | null
+          updated_at?: string
+          window_end?: string
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "terminal_appointments_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "terminal_appointments_rescheduled_from_id_fkey"
+            columns: ["rescheduled_from_id"]
+            isOneToOne: false
+            referencedRelation: "terminal_appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "terminal_appointments_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      terminal_gate_events: {
+        Row: {
+          appointment_id: string | null
+          chassis_number: string | null
+          company_id: string
+          container_id: string | null
+          container_number: string
+          created_at: string
+          dedupe_key: string | null
+          driver_id: string | null
+          event_type: string
+          id: string
+          occurred_at: string
+          source: string
+          terminal_id: string | null
+          truck_plate: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          appointment_id?: string | null
+          chassis_number?: string | null
+          company_id?: string
+          container_id?: string | null
+          container_number: string
+          created_at?: string
+          dedupe_key?: string | null
+          driver_id?: string | null
+          event_type: string
+          id?: string
+          occurred_at: string
+          source?: string
+          terminal_id?: string | null
+          truck_plate?: string | null
+        }
+        Update: {
+          appointment_id?: string | null
+          chassis_number?: string | null
+          company_id?: string
+          container_id?: string | null
+          container_number?: string
+          created_at?: string
+          dedupe_key?: string | null
+          driver_id?: string | null
+          event_type?: string
+          id?: string
+          occurred_at?: string
+          source?: string
+          terminal_id?: string | null
+          truck_plate?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "terminal_gate_events_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "terminal_gate_events_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      terminal_restrictions: {
+        Row: {
+          affects: string[]
+          company_id: string
+          created_at: string
+          details: string | null
+          ends_at: string | null
+          id: string
+          kind: string
+          severity: string
+          source: string
+          starts_at: string
+          terminal_id: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          affects?: string[]
+          company_id?: string
+          created_at?: string
+          details?: string | null
+          ends_at?: string | null
+          id?: string
+          kind: string
+          severity?: string
+          source?: string
+          starts_at: string
+          terminal_id?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          affects?: string[]
+          company_id?: string
+          created_at?: string
+          details?: string | null
+          ends_at?: string | null
+          id?: string
+          kind?: string
+          severity?: string
+          source?: string
+          starts_at?: string
+          terminal_id?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "terminal_restrictions_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "terminal_restrictions_terminal_id_fkey"
+            columns: ["terminal_id"]
+            isOneToOne: false
+            referencedRelation: "terminals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      terminals: {
+        Row: {
+          active: boolean
+          address_line: string | null
+          appointment_required: boolean
+          city: string | null
+          code: string
+          company_id: string
+          created_at: string
+          gate_hours: string | null
+          id: string
+          latitude: number | null
+          longitude: number | null
+          name: string
+          notes: string | null
+          port: string | null
+          postal_code: string | null
+          provider: string
+          region: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          address_line?: string | null
+          appointment_required?: boolean
+          city?: string | null
+          code: string
+          company_id?: string
+          created_at?: string
+          gate_hours?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          notes?: string | null
+          port?: string | null
+          postal_code?: string | null
+          provider?: string
+          region?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          address_line?: string | null
+          appointment_required?: boolean
+          city?: string | null
+          code?: string
+          company_id?: string
+          created_at?: string
+          gate_hours?: string | null
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          notes?: string | null
+          port?: string | null
+          postal_code?: string | null
+          provider?: string
+          region?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "terminals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tracking_events: {
         Row: {
           asset_type: string | null
@@ -3552,6 +5012,13 @@ export type Database = {
             foreignKeyName: "tracking_events_load_id_fkey"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "tracking_events_load_id_fkey"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -3562,6 +5029,8 @@ export type Database = {
           company_id: string
           created_at: string
           id: string
+          odometer_at: string | null
+          odometer_miles: number | null
           plate_number: string | null
           status: string
           unit_number: string
@@ -3573,6 +5042,8 @@ export type Database = {
           company_id?: string
           created_at?: string
           id?: string
+          odometer_at?: string | null
+          odometer_miles?: number | null
           plate_number?: string | null
           status?: string
           unit_number: string
@@ -3583,6 +5054,8 @@ export type Database = {
           company_id?: string
           created_at?: string
           id?: string
+          odometer_at?: string | null
+          odometer_miles?: number | null
           plate_number?: string | null
           status?: string
           unit_number?: string
@@ -3808,6 +5281,13 @@ export type Database = {
             foreignKeyName: "trailer_events_load_id_fkey1"
             columns: ["load_id"]
             isOneToOne: false
+            referencedRelation: "load_profitability_v"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "trailer_events_load_id_fkey1"
+            columns: ["load_id"]
+            isOneToOne: false
             referencedRelation: "trailer_loads"
             referencedColumns: ["id"]
           },
@@ -3856,6 +5336,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -3936,6 +5417,7 @@ export type Database = {
           is_exception?: boolean
           leg_id: string
           legacy_load_id?: string | null
+          miles?: number | null
           order_id: string
           origin_id?: string | null
           origin_name?: string | null
@@ -4015,6 +5497,7 @@ export type Database = {
           is_exception?: boolean
           leg_id?: string
           legacy_load_id?: string | null
+          miles?: number | null
           order_id?: string
           origin_id?: string | null
           origin_name?: string | null
@@ -4128,6 +5611,13 @@ export type Database = {
             columns: ["superseded_by_id"]
             isOneToOne: false
             referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "trailer_loads_superseded_by_id_fkey"
+            columns: ["superseded_by_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
             referencedColumns: ["load_id"]
           },
           {
@@ -4261,6 +5751,13 @@ export type Database = {
             columns: ["inbound_load_id"]
             isOneToOne: false
             referencedRelation: "load_party_roles"
+            referencedColumns: ["load_id"]
+          },
+          {
+            foreignKeyName: "yard_check_ins_inbound_load_id_fkey"
+            columns: ["inbound_load_id"]
+            isOneToOne: false
+            referencedRelation: "load_profitability_v"
             referencedColumns: ["load_id"]
           },
           {
@@ -4412,8 +5909,44 @@ export type Database = {
           },
         ]
       }
+      load_profitability_v: {
+        Row: {
+          accessorial_cost: number | null
+          accessorial_revenue: number | null
+          carrier_cost: number | null
+          client_id: string | null
+          company_id: string | null
+          customer_rate: number | null
+          fuel_surcharge: number | null
+          load_id: string | null
+          status: Database["public"]["Enums"]["trailer_load_status"] | null
+          unbilled_amount: number | null
+          unbilled_count: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "trailer_loads_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "trailer_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trailer_loads_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
+      _apply_company_rls: {
+        Args: { p_money?: boolean; p_table: string }
+        Returns: undefined
+      }
       _jsonb_deep_merge: { Args: { a: Json; b: Json }; Returns: Json }
       _log_status_propagation: {
         Args: {
@@ -4515,6 +6048,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -4632,6 +6166,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -4784,6 +6319,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -4933,6 +6469,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -5059,6 +6596,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -5181,6 +6719,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -5503,6 +7042,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -5681,6 +7221,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null
@@ -5922,6 +7463,7 @@ export type Database = {
           is_exception: boolean
           leg_id: string
           legacy_load_id: string | null
+          miles: number | null
           order_id: string
           origin_id: string | null
           origin_name: string | null

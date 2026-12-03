@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/loads")({
   component: LoadBoard,
 });
 
-async function updateLoad(id: string, patch: Partial<LoadRow>) {
+async function updateLoad(id: string, patch: Omit<Partial<LoadRow>, "haul_type">) {
   const { error } = await supabase.from("trailer_loads").update(patch).eq("id", id);
   if (error) toast.error(error.message);
   else toast.success("Saved");

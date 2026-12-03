@@ -63,6 +63,11 @@ export const SCREENS: Screen[] = [
 
   // Drayage
   { path: "/containers", label: "Container Board", products: ["drayage"], roles: OPS },
+  { path: "/terminals", label: "Terminals", products: ["drayage"], roles: OPS },
+
+  // Telematics, HOS & compliance
+  { path: "/telematics", label: "Telematics & HOS", products: ["trailer", "drayage"], roles: OPS },
+  { path: "/compliance", label: "Compliance", products: ["trailer", "drayage"], roles: OPS },
 
   // Own fleet records
   { path: "/fleet", label: "Tractors & Brokers", products: TRAILER, models: ASSET, roles: OPS },
@@ -78,6 +83,7 @@ export const SCREENS: Screen[] = [
   { path: "/customers", label: "Customers", products: TRAILER, roles: MONEY },
   { path: "/rates", label: "Rates", products: TRAILER, roles: MONEY },
   { path: "/billing", label: "Billing", products: TRAILER, roles: MONEY },
+  { path: "/profitability", label: "Load Profit", products: ["trailer", "drayage"], roles: MONEY },
   {
     path: "/reconciliation",
     label: "Reconciliation",

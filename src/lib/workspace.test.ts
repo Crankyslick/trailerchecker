@@ -47,9 +47,9 @@ describe("workspace by product", () => {
 });
 
 describe("workspace by role", () => {
-  it("billing sees customers, rates and billing only", () => {
+  it("billing sees customers, rates, billing and load profit only", () => {
     const w = ws({ roles: ["billing"] });
-    expect(paths(w)).toEqual(["/customers", "/rates", "/billing"]);
+    expect(paths(w)).toEqual(["/customers", "/rates", "/billing", "/profitability"]);
     expect(homePath(w)).toBe("/billing");
   });
 

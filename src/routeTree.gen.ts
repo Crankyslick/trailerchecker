@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
 import { Route as AuthenticatedBrokerRouteImport } from './routes/_authenticated/broker'
 import { Route as AuthenticatedCarriersRouteImport } from './routes/_authenticated/carriers'
+import { Route as AuthenticatedComplianceRouteImport } from './routes/_authenticated/compliance'
 import { Route as AuthenticatedContainersRouteImport } from './routes/_authenticated/containers'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -29,6 +30,7 @@ import { Route as AuthenticatedNoAccessRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedPlanningRouteImport } from './routes/_authenticated/planning'
+import { Route as AuthenticatedProfitabilityRouteImport } from './routes/_authenticated/profitability'
 import { Route as AuthenticatedRatesRouteImport } from './routes/_authenticated/rates'
 import { Route as AuthenticatedReconciliationRouteImport } from './routes/_authenticated/reconciliation'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
@@ -36,7 +38,9 @@ import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStoresRouteImport } from './routes/_authenticated/stores'
+import { Route as AuthenticatedTelematicsRouteImport } from './routes/_authenticated/telematics'
 import { Route as AuthenticatedTendersRouteImport } from './routes/_authenticated/tenders'
+import { Route as AuthenticatedTerminalsRouteImport } from './routes/_authenticated/terminals'
 import { Route as AuthenticatedTomorrowRouteImport } from './routes/_authenticated/tomorrow'
 import { Route as AuthenticatedUsersRouteImport } from './routes/_authenticated/users'
 import { Route as AuthenticatedYardRouteImport } from './routes/_authenticated/yard'
@@ -49,6 +53,8 @@ import { Route as ApiAlertsNotifyRouteImport } from './routes/api/alerts/notify'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicReadyRouteImport } from './routes/api/public/ready'
 import { Route as ApiPublicSheetDrainRouteImport } from './routes/api/public/sheet-drain'
+import { Route as ApiPublicTelematicsSyncRouteImport } from './routes/api/public/telematics-sync'
+import { Route as ApiPublicTerminalRouteImport } from './routes/api/public/terminal'
 import { Route as ApiPublicTrackingRouteImport } from './routes/api/public/tracking'
 import { Route as ApiPublicEdiSpsRouteImport } from './routes/api/public/edi/sps'
 import { Route as ApiPublicQboCallbackRouteImport } from './routes/api/public/qbo/callback'
@@ -80,6 +86,11 @@ const AuthenticatedBrokerRoute = AuthenticatedBrokerRouteImport.update({
 const AuthenticatedCarriersRoute = AuthenticatedCarriersRouteImport.update({
   id: '/carriers',
   path: '/carriers',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedComplianceRoute = AuthenticatedComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedContainersRoute = AuthenticatedContainersRouteImport.update({
@@ -153,6 +164,12 @@ const AuthenticatedPlanningRoute = AuthenticatedPlanningRouteImport.update({
   path: '/planning',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProfitabilityRoute =
+  AuthenticatedProfitabilityRouteImport.update({
+    id: '/profitability',
+    path: '/profitability',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedRatesRoute = AuthenticatedRatesRouteImport.update({
   id: '/rates',
   path: '/rates',
@@ -189,9 +206,19 @@ const AuthenticatedStoresRoute = AuthenticatedStoresRouteImport.update({
   path: '/stores',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTelematicsRoute = AuthenticatedTelematicsRouteImport.update({
+  id: '/telematics',
+  path: '/telematics',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTendersRoute = AuthenticatedTendersRouteImport.update({
   id: '/tenders',
   path: '/tenders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTerminalsRoute = AuthenticatedTerminalsRouteImport.update({
+  id: '/terminals',
+  path: '/terminals',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTomorrowRoute = AuthenticatedTomorrowRouteImport.update({
@@ -256,6 +283,16 @@ const ApiPublicSheetDrainRoute = ApiPublicSheetDrainRouteImport.update({
   path: '/api/public/sheet-drain',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTelematicsSyncRoute = ApiPublicTelematicsSyncRouteImport.update({
+  id: '/api/public/telematics-sync',
+  path: '/api/public/telematics-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTerminalRoute = ApiPublicTerminalRouteImport.update({
+  id: '/api/public/terminal',
+  path: '/api/public/terminal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTrackingRoute = ApiPublicTrackingRouteImport.update({
   id: '/api/public/tracking',
   path: '/api/public/tracking',
@@ -278,6 +315,7 @@ export interface FileRoutesByFullPath {
   '/billing': typeof AuthenticatedBillingRoute
   '/broker': typeof AuthenticatedBrokerRoute
   '/carriers': typeof AuthenticatedCarriersRoute
+  '/compliance': typeof AuthenticatedComplianceRoute
   '/containers': typeof AuthenticatedContainersRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -292,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/planning': typeof AuthenticatedPlanningRoute
+  '/profitability': typeof AuthenticatedProfitabilityRoute
   '/rates': typeof AuthenticatedRatesRoute
   '/reconciliation': typeof AuthenticatedReconciliationRoute
   '/reports': typeof AuthenticatedReportsRoute
@@ -299,7 +338,9 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/stores': typeof AuthenticatedStoresRoute
+  '/telematics': typeof AuthenticatedTelematicsRoute
   '/tenders': typeof AuthenticatedTendersRoute
+  '/terminals': typeof AuthenticatedTerminalsRoute
   '/tomorrow': typeof AuthenticatedTomorrowRoute
   '/users': typeof AuthenticatedUsersRoute
   '/yard': typeof AuthenticatedYardRoute
@@ -311,6 +352,8 @@ export interface FileRoutesByFullPath {
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/ready': typeof ApiPublicReadyRoute
   '/api/public/sheet-drain': typeof ApiPublicSheetDrainRoute
+  '/api/public/telematics-sync': typeof ApiPublicTelematicsSyncRoute
+  '/api/public/terminal': typeof ApiPublicTerminalRoute
   '/api/public/tracking': typeof ApiPublicTrackingRoute
   '/history/': typeof AuthenticatedHistoryIndexRoute
   '/api/public/edi/sps': typeof ApiPublicEdiSpsRoute
@@ -322,6 +365,7 @@ export interface FileRoutesByTo {
   '/billing': typeof AuthenticatedBillingRoute
   '/broker': typeof AuthenticatedBrokerRoute
   '/carriers': typeof AuthenticatedCarriersRoute
+  '/compliance': typeof AuthenticatedComplianceRoute
   '/containers': typeof AuthenticatedContainersRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -336,6 +380,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/planning': typeof AuthenticatedPlanningRoute
+  '/profitability': typeof AuthenticatedProfitabilityRoute
   '/rates': typeof AuthenticatedRatesRoute
   '/reconciliation': typeof AuthenticatedReconciliationRoute
   '/reports': typeof AuthenticatedReportsRoute
@@ -343,7 +388,9 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/stores': typeof AuthenticatedStoresRoute
+  '/telematics': typeof AuthenticatedTelematicsRoute
   '/tenders': typeof AuthenticatedTendersRoute
+  '/terminals': typeof AuthenticatedTerminalsRoute
   '/tomorrow': typeof AuthenticatedTomorrowRoute
   '/users': typeof AuthenticatedUsersRoute
   '/yard': typeof AuthenticatedYardRoute
@@ -355,6 +402,8 @@ export interface FileRoutesByTo {
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/ready': typeof ApiPublicReadyRoute
   '/api/public/sheet-drain': typeof ApiPublicSheetDrainRoute
+  '/api/public/telematics-sync': typeof ApiPublicTelematicsSyncRoute
+  '/api/public/terminal': typeof ApiPublicTerminalRoute
   '/api/public/tracking': typeof ApiPublicTrackingRoute
   '/history': typeof AuthenticatedHistoryIndexRoute
   '/api/public/edi/sps': typeof ApiPublicEdiSpsRoute
@@ -368,6 +417,7 @@ export interface FileRoutesById {
   '/_authenticated/billing': typeof AuthenticatedBillingRoute
   '/_authenticated/broker': typeof AuthenticatedBrokerRoute
   '/_authenticated/carriers': typeof AuthenticatedCarriersRoute
+  '/_authenticated/compliance': typeof AuthenticatedComplianceRoute
   '/_authenticated/containers': typeof AuthenticatedContainersRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -382,6 +432,7 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/planning': typeof AuthenticatedPlanningRoute
+  '/_authenticated/profitability': typeof AuthenticatedProfitabilityRoute
   '/_authenticated/rates': typeof AuthenticatedRatesRoute
   '/_authenticated/reconciliation': typeof AuthenticatedReconciliationRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
@@ -389,7 +440,9 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/stores': typeof AuthenticatedStoresRoute
+  '/_authenticated/telematics': typeof AuthenticatedTelematicsRoute
   '/_authenticated/tenders': typeof AuthenticatedTendersRoute
+  '/_authenticated/terminals': typeof AuthenticatedTerminalsRoute
   '/_authenticated/tomorrow': typeof AuthenticatedTomorrowRoute
   '/_authenticated/users': typeof AuthenticatedUsersRoute
   '/_authenticated/yard': typeof AuthenticatedYardRoute
@@ -401,6 +454,8 @@ export interface FileRoutesById {
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/ready': typeof ApiPublicReadyRoute
   '/api/public/sheet-drain': typeof ApiPublicSheetDrainRoute
+  '/api/public/telematics-sync': typeof ApiPublicTelematicsSyncRoute
+  '/api/public/terminal': typeof ApiPublicTerminalRoute
   '/api/public/tracking': typeof ApiPublicTrackingRoute
   '/_authenticated/history/': typeof AuthenticatedHistoryIndexRoute
   '/api/public/edi/sps': typeof ApiPublicEdiSpsRoute
@@ -414,6 +469,7 @@ export interface FileRouteTypes {
     | '/billing'
     | '/broker'
     | '/carriers'
+    | '/compliance'
     | '/containers'
     | '/customers'
     | '/dashboard'
@@ -428,6 +484,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/orders'
     | '/planning'
+    | '/profitability'
     | '/rates'
     | '/reconciliation'
     | '/reports'
@@ -435,7 +492,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shipments'
     | '/stores'
+    | '/telematics'
     | '/tenders'
+    | '/terminals'
     | '/tomorrow'
     | '/users'
     | '/yard'
@@ -447,6 +506,8 @@ export interface FileRouteTypes {
     | '/api/public/health'
     | '/api/public/ready'
     | '/api/public/sheet-drain'
+    | '/api/public/telematics-sync'
+    | '/api/public/terminal'
     | '/api/public/tracking'
     | '/history/'
     | '/api/public/edi/sps'
@@ -458,6 +519,7 @@ export interface FileRouteTypes {
     | '/billing'
     | '/broker'
     | '/carriers'
+    | '/compliance'
     | '/containers'
     | '/customers'
     | '/dashboard'
@@ -472,6 +534,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/orders'
     | '/planning'
+    | '/profitability'
     | '/rates'
     | '/reconciliation'
     | '/reports'
@@ -479,7 +542,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shipments'
     | '/stores'
+    | '/telematics'
     | '/tenders'
+    | '/terminals'
     | '/tomorrow'
     | '/users'
     | '/yard'
@@ -491,6 +556,8 @@ export interface FileRouteTypes {
     | '/api/public/health'
     | '/api/public/ready'
     | '/api/public/sheet-drain'
+    | '/api/public/telematics-sync'
+    | '/api/public/terminal'
     | '/api/public/tracking'
     | '/history'
     | '/api/public/edi/sps'
@@ -503,6 +570,7 @@ export interface FileRouteTypes {
     | '/_authenticated/billing'
     | '/_authenticated/broker'
     | '/_authenticated/carriers'
+    | '/_authenticated/compliance'
     | '/_authenticated/containers'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -517,6 +585,7 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/orders'
     | '/_authenticated/planning'
+    | '/_authenticated/profitability'
     | '/_authenticated/rates'
     | '/_authenticated/reconciliation'
     | '/_authenticated/reports'
@@ -524,7 +593,9 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/shipments'
     | '/_authenticated/stores'
+    | '/_authenticated/telematics'
     | '/_authenticated/tenders'
+    | '/_authenticated/terminals'
     | '/_authenticated/tomorrow'
     | '/_authenticated/users'
     | '/_authenticated/yard'
@@ -536,6 +607,8 @@ export interface FileRouteTypes {
     | '/api/public/health'
     | '/api/public/ready'
     | '/api/public/sheet-drain'
+    | '/api/public/telematics-sync'
+    | '/api/public/terminal'
     | '/api/public/tracking'
     | '/_authenticated/history/'
     | '/api/public/edi/sps'
@@ -552,6 +625,8 @@ export interface RootRouteChildren {
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicReadyRoute: typeof ApiPublicReadyRoute
   ApiPublicSheetDrainRoute: typeof ApiPublicSheetDrainRoute
+  ApiPublicTelematicsSyncRoute: typeof ApiPublicTelematicsSyncRoute
+  ApiPublicTerminalRoute: typeof ApiPublicTerminalRoute
   ApiPublicTrackingRoute: typeof ApiPublicTrackingRoute
   ApiPublicEdiSpsRoute: typeof ApiPublicEdiSpsRoute
   ApiPublicQboCallbackRoute: typeof ApiPublicQboCallbackRoute
@@ -599,6 +674,13 @@ declare module '@tanstack/react-router' {
       path: '/carriers'
       fullPath: '/carriers'
       preLoaderRoute: typeof AuthenticatedCarriersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/compliance': {
+      id: '/_authenticated/compliance'
+      path: '/compliance'
+      fullPath: '/compliance'
+      preLoaderRoute: typeof AuthenticatedComplianceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/containers': {
@@ -699,6 +781,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlanningRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/profitability': {
+      id: '/_authenticated/profitability'
+      path: '/profitability'
+      fullPath: '/profitability'
+      preLoaderRoute: typeof AuthenticatedProfitabilityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/rates': {
       id: '/_authenticated/rates'
       path: '/rates'
@@ -748,11 +837,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStoresRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/telematics': {
+      id: '/_authenticated/telematics'
+      path: '/telematics'
+      fullPath: '/telematics'
+      preLoaderRoute: typeof AuthenticatedTelematicsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/tenders': {
       id: '/_authenticated/tenders'
       path: '/tenders'
       fullPath: '/tenders'
       preLoaderRoute: typeof AuthenticatedTendersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/terminals': {
+      id: '/_authenticated/terminals'
+      path: '/terminals'
+      fullPath: '/terminals'
+      preLoaderRoute: typeof AuthenticatedTerminalsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/tomorrow': {
@@ -839,6 +942,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSheetDrainRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/telematics-sync': {
+      id: '/api/public/telematics-sync'
+      path: '/api/public/telematics-sync'
+      fullPath: '/api/public/telematics-sync'
+      preLoaderRoute: typeof ApiPublicTelematicsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/terminal': {
+      id: '/api/public/terminal'
+      path: '/api/public/terminal'
+      fullPath: '/api/public/terminal'
+      preLoaderRoute: typeof ApiPublicTerminalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/tracking': {
       id: '/api/public/tracking'
       path: '/api/public/tracking'
@@ -867,6 +984,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBillingRoute: typeof AuthenticatedBillingRoute
   AuthenticatedBrokerRoute: typeof AuthenticatedBrokerRoute
   AuthenticatedCarriersRoute: typeof AuthenticatedCarriersRoute
+  AuthenticatedComplianceRoute: typeof AuthenticatedComplianceRoute
   AuthenticatedContainersRoute: typeof AuthenticatedContainersRoute
   AuthenticatedCustomersRoute: typeof AuthenticatedCustomersRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
@@ -881,6 +999,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedPlanningRoute: typeof AuthenticatedPlanningRoute
+  AuthenticatedProfitabilityRoute: typeof AuthenticatedProfitabilityRoute
   AuthenticatedRatesRoute: typeof AuthenticatedRatesRoute
   AuthenticatedReconciliationRoute: typeof AuthenticatedReconciliationRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
@@ -888,7 +1007,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedShipmentsRoute: typeof AuthenticatedShipmentsRoute
   AuthenticatedStoresRoute: typeof AuthenticatedStoresRoute
+  AuthenticatedTelematicsRoute: typeof AuthenticatedTelematicsRoute
   AuthenticatedTendersRoute: typeof AuthenticatedTendersRoute
+  AuthenticatedTerminalsRoute: typeof AuthenticatedTerminalsRoute
   AuthenticatedTomorrowRoute: typeof AuthenticatedTomorrowRoute
   AuthenticatedUsersRoute: typeof AuthenticatedUsersRoute
   AuthenticatedYardRoute: typeof AuthenticatedYardRoute
@@ -901,6 +1022,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBillingRoute: AuthenticatedBillingRoute,
   AuthenticatedBrokerRoute: AuthenticatedBrokerRoute,
   AuthenticatedCarriersRoute: AuthenticatedCarriersRoute,
+  AuthenticatedComplianceRoute: AuthenticatedComplianceRoute,
   AuthenticatedContainersRoute: AuthenticatedContainersRoute,
   AuthenticatedCustomersRoute: AuthenticatedCustomersRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
@@ -915,6 +1037,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedPlanningRoute: AuthenticatedPlanningRoute,
+  AuthenticatedProfitabilityRoute: AuthenticatedProfitabilityRoute,
   AuthenticatedRatesRoute: AuthenticatedRatesRoute,
   AuthenticatedReconciliationRoute: AuthenticatedReconciliationRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
@@ -922,7 +1045,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedShipmentsRoute: AuthenticatedShipmentsRoute,
   AuthenticatedStoresRoute: AuthenticatedStoresRoute,
+  AuthenticatedTelematicsRoute: AuthenticatedTelematicsRoute,
   AuthenticatedTendersRoute: AuthenticatedTendersRoute,
+  AuthenticatedTerminalsRoute: AuthenticatedTerminalsRoute,
   AuthenticatedTomorrowRoute: AuthenticatedTomorrowRoute,
   AuthenticatedUsersRoute: AuthenticatedUsersRoute,
   AuthenticatedYardRoute: AuthenticatedYardRoute,
@@ -944,6 +1069,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicReadyRoute: ApiPublicReadyRoute,
   ApiPublicSheetDrainRoute: ApiPublicSheetDrainRoute,
+  ApiPublicTelematicsSyncRoute: ApiPublicTelematicsSyncRoute,
+  ApiPublicTerminalRoute: ApiPublicTerminalRoute,
   ApiPublicTrackingRoute: ApiPublicTrackingRoute,
   ApiPublicEdiSpsRoute: ApiPublicEdiSpsRoute,
   ApiPublicQboCallbackRoute: ApiPublicQboCallbackRoute,

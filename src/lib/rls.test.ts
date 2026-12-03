@@ -16,6 +16,23 @@ const anon = createClient(url, anonKey, {
 });
 
 const TENANT_TABLES = [
+  "terminals",
+  "terminal_appointments",
+  "container_availability",
+  "terminal_gate_events",
+  "eir_records",
+  "terminal_restrictions",
+  "demurrage_tariffs",
+  "telematics_connections",
+  "telematics_credentials",
+  "telematics_assets",
+  "driver_hos_status",
+  "hos_duty_events",
+  "geofence_visits",
+  "compliance_documents",
+  "maintenance_schedules",
+  "load_charges",
+  "accessorial_rate_cards",
   "trailer_loads",
   "trailer_events",
   "yard_check_ins",

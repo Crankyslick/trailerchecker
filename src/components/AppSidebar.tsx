@@ -23,6 +23,10 @@ import {
   Briefcase,
   Handshake,
   Circle,
+  Anchor,
+  Radio,
+  ShieldCheck,
+  Calculator,
 } from "lucide-react";
 import { useCurrentUser } from "@/hooks/use-auth";
 import { sidebarScreens } from "@/lib/workspace";
@@ -40,6 +44,10 @@ const ICONS: Record<string, typeof LayoutDashboard> = {
   "/tenders": Send,
   "/exceptions": AlertTriangle,
   "/containers": Container,
+  "/terminals": Anchor,
+  "/telematics": Radio,
+  "/compliance": ShieldCheck,
+  "/profitability": Calculator,
   "/fleet": Truck,
   "/drivers": Users,
   "/customers": Briefcase,

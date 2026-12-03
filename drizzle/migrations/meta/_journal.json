@@ -43,6 +43,13 @@
       "when": 1791956222480,
       "tag": "0005_clear_load_parties_and_realtime",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796304755997,
+      "tag": "0006_terminal_telematics_compliance_profit",
+      "breakpoints": true
     }
   ]
 }

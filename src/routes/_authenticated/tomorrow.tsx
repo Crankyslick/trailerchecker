@@ -102,7 +102,7 @@ function DispatchControl() {
 /* ---------------- Shared mutation helpers ---------------- */
 
 /** Throws on failure so callers can roll back optimistic UI state. */
-async function updateLoadOrThrow(id: string, patch: Partial<LoadRow>) {
+async function updateLoadOrThrow(id: string, patch: Omit<Partial<LoadRow>, "haul_type">) {
   const { data, error } = await supabase
     .from("trailer_loads")
     .update(patch)
