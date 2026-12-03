@@ -9,6 +9,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { useDispatcherRealtime, useDriverRealtime } from "@/hooks/use-realtime";
 import { useCurrentUser } from "@/hooks/use-auth";
 import { useSheetOutboxWorker } from "@/hooks/use-sheet-sync";
+import { useCompanySites } from "@/hooks/use-sites";
 import { useYardPolicy } from "@/hooks/use-company-settings";
 import { readSyncConfig } from "@/lib/sync-config";
 
@@ -40,6 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // Loads the company's yard rule once and publishes it to the shared
   // aging helpers, so every board colours trailers by the saved thresholds.
   useYardPolicy();
+  const { defaultSite } = useCompanySites();
   const isDispatchStaff = roles.some((r) => r === "owner" || r === "admin" || r === "dispatcher");
   useDispatcherRealtime(isDispatchStaff);
   useDriverRealtime(roles.includes("driver"));
@@ -101,7 +103,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {org?.name ?? "Trailer Compliance Control Tower"}
             </div>
             <div className="text-[11px] text-muted-foreground truncate">
-              Chambersburg PA DC · 24h Yard Turnaround Enforcement
+              {defaultSite ? `${defaultSite.name} · ` : ""}24h Yard Turnaround Enforcement
             </div>
           </div>
           <div className="flex items-center gap-2">

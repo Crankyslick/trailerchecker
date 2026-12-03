@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { useCompanySites } from "@/hooks/use-sites";
 import { useLoads, useNowTick } from "@/hooks/use-loads";
 import { yardHours, yardTier } from "@/lib/loads";
 import { YardChip } from "@/components/Chips";
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/_authenticated/yard")({
 function YardPage() {
   useNowTick(30_000);
   const { data: loads = [] } = useLoads();
+  const { defaultSite } = useCompanySites();
   const returnMutation = useReturnToDC();
   const writable = useDataWritable();
 
@@ -53,7 +55,7 @@ function YardPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Yard Inventory</h1>
         <p className="text-sm text-muted-foreground">
-          Return trailers currently sitting at Chambersburg yard.
+          Return trailers currently sitting at {defaultSite?.name ?? "your yard"}.
         </p>
       </div>
 
