@@ -20,6 +20,7 @@ import type { LoadRow } from "@/lib/loads";
 import { toast } from "sonner";
 import { DispatchModal } from "@/components/DispatchModal";
 import { GuardCheckInModal } from "@/components/GuardCheckInModal";
+import { useCompanySites } from "@/hooks/use-sites";
 import { useTenantProducts } from "@/hooks/use-products";
 import { guard } from "@/lib/route-guard";
 import { useYardPolicy } from "@/hooks/use-company-settings";
@@ -48,7 +49,7 @@ type ActiveTrailer = {
   trailer: string;
   store: string;
   destination: string;
-  yard: "Yard 91" | "Yard 301" | "Paterson Yard";
+  yard: string;
   returnTime: number; // epoch ms
   nextDriver: string | null;
   nextRdcTrailer: string | null;
@@ -56,8 +57,6 @@ type ActiveTrailer = {
   pickupCutoff: string | null; // HH:MM
   source: "live";
 };
-
-const YARDS: ActiveTrailer["yard"][] = ["Yard 91", "Yard 301", "Paterson Yard"];
 
 /* -------------------- 1s ticker -------------------- */
 
@@ -108,6 +107,9 @@ function ControlTower() {
   }, [productsLoading, has, navigate]);
   const { data: loads = [] } = useLoads();
   const { data: drivers = [] } = useDrivers();
+  // Yards come from this tenant's own sites — never hard-code yard names.
+  const { names: yardNames, defaultSite } = useCompanySites();
+  const yardFallback = defaultSite?.name ?? "Main yard";
   const [dispatched, setDispatched] = useState<Set<string>>(new Set());
   // Avoid SSR/client hydration mismatch: Date.now() differs between server
   // render and client hydration, which flips 18h/24h threshold KPIs. Freeze
@@ -137,7 +139,7 @@ function ControlTower() {
           trailer: l?.return_trailer ?? "—",
           store: l?.str_number ?? "—",
           destination: l?.str_name ?? "—",
-          yard: YARDS[i % YARDS.length],
+          yard: yardFallback,
           returnTime: Number.isFinite(started) ? started : Date.now(),
           nextDriver: l?.driver ?? null,
           nextRdcTrailer: l?.outbound_trailer ?? null,
@@ -147,7 +149,7 @@ function ControlTower() {
         };
       });
     return live.filter((t) => !dispatched.has(t.id));
-  }, [loads, dispatched]);
+  }, [loads, dispatched, yardFallback]);
 
   // The company's saved yard rule — the same numbers the yard board and
   // reports use. Changing it in Settings changes every countdown here.
@@ -180,7 +182,7 @@ function ControlTower() {
   });
 
   const returnedTotal = enriched.length;
-  const yardCount = (name: ActiveTrailer["yard"]) => enriched.filter((t) => t.yard === name).length;
+  const yardCount = (name: string) => enriched.filter((t) => t.yard === name).length;
   const over18 = enriched.filter(
     (t) => t.elapsedH >= WARN_HOURS && t.elapsedH < COMPLIANCE_HOURS,
   ).length;
@@ -263,9 +265,9 @@ function ControlTower() {
       {/* KPI grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         <Kpi icon={Truck} label="Returned Trailers" value={returnedTotal} />
-        <Kpi icon={Warehouse} label="Yard 91" value={yardCount("Yard 91")} />
-        <Kpi icon={Warehouse} label="Yard 301" value={yardCount("Yard 301")} />
-        <Kpi icon={Warehouse} label="Paterson Yard" value={yardCount("Paterson Yard")} />
+        {yardNames.slice(0, 3).map((y) => (
+          <Kpi key={y} icon={Warehouse} label={y} value={yardCount(y)} />
+        ))}
         <Kpi icon={Clock} label="Over 18h" value={over18} tone={over18 > 0 ? "warn" : "ok"} />
         <Kpi
           icon={AlertTriangle}
@@ -303,7 +305,7 @@ function ControlTower() {
             <MapPin className="h-4 w-4 text-primary" /> Yard Utilization
           </h2>
           <div className="mt-3 space-y-2.5">
-            {YARDS.map((y) => {
+            {yardNames.map((y) => {
               const c = yardCount(y);
               const pct = Math.min(100, (c / 6) * 100);
               return (
