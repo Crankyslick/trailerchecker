@@ -4,6 +4,7 @@ import { Truck, Loader2, Mail, Lock, User, Check } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { AuthShowcase } from "@/components/AuthShowcase";
 import { PRODUCTS, parseProductParam, type ProductKey } from "@/lib/products";
 
 export const Route = createFileRoute("/auth")({
@@ -105,8 +106,9 @@ function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center bg-background px-4 py-10">
-      <div className="w-full max-w-sm">
+    <div className="relative min-h-screen grid place-items-center bg-background px-4 py-10 lg:justify-items-end lg:pr-[8vw]">
+      <AuthShowcase onCta={mode === "signin" ? () => setMode("signup") : undefined} />
+      <div className="relative z-10 w-full max-w-sm">
         <Link to="/" className="flex items-center gap-3 justify-center">
           <div className="h-11 w-11 rounded-lg bg-primary text-primary-foreground grid place-items-center">
             <Truck className="h-6 w-6" />
